@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — RoomOfTwo</title>
+  <style>
+    :root {
+      --bg: #0f0c14;
+      --card: #181321;
+      --border: #2c243a;
+      --text: #f3eef8;
+      --muted: #b5abc4;
+      --accent: #f3b574;
+      --rose: #e87a90;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 26px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+    .meta {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: var(--rose);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--text); font-size: 0.97rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); }
+    .highlight {
+      background: rgba(243, 181, 116, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Privacy Policy for RoomOfTwo</h1>
+    <p class="meta">
+      <strong>Developer:</strong> Krishna Kumar  | 
+      <strong>Effective Date:</strong> December 22, 2026
+    </p>
+
+    <div class="highlight">
+      RoomOfTwo is designed as a private, two-person space. Your messages, shared photos,
+      voice notes, and call signals are encrypted on your device before transmission, and we
+      do not sell or share your personal data with advertisers.
+    </div>
+
+    <h2>1. End-to-End Encryption & Local Storage</h2>
+    <ul>
+      <li><strong>On-Device Encryption:</strong> Chat messages, photos, surprise/scratch images, voice notes, location pins, mood updates, and heartbeat pulses are end-to-end encrypted (E2EE) on your device using a shared room key generated during pairing.</li>
+      <li><strong>Local-First Storage:</strong> Your chat history, memories, and custom call display settings are stored locally on your device. Android cloud backup is disabled so private keys and chats are not automatically copied to external cloud backups.</li>
+    </ul>
+
+    <h2>2. Ephemeral Cloud Relay & Calling Infrastructure</h2>
+    <ul>
+      <li><strong>Firebase Firestore (Temporary Relay):</strong> Used solely to pair two devices and temporarily hold encrypted packets until the recipient's device receives them. Delivered packets are deleted automatically.</li>
+      <li><strong>Blind Push Notifications:</strong> RoomOfTwo uses Firebase Cloud Messaging (FCM) via a secured Cloudflare Worker relay to wake your partner's device for new messages, heartbeats, or incoming calls. Push payloads contain only a generic alert type (such as CHAT or CALL) and never include plaintext message content or media.</li>
+      <li><strong>Peer-to-Peer Audio & Video Calls:</strong> Calls connect directly between the two paired devices using encrypted WebRTC and free STUN servers. Audio and video streams are never recorded or stored on our servers.</li>
+    </ul>
+
+    <h2>3. Device Permissions (Used Only on Your Action)</h2>
+    <ul>
+      <li><strong>Camera:</strong> Accessed only when you take a memory photo, send a camera image in chat, or enable video during a call.</li>
+      <li><strong>Microphone & Audio Routing:</strong> Accessed only when you record a voice note or participate in an audio/video call. Bluetooth permission (if granted) is used solely to route call audio to wireless earphones.</li>
+      <li><strong>Location (Optional):</strong> Accessed only when you explicitly tap the Location button inside chat to share a map pin with your partner. RoomOfTwo does not track your location in the background.</li>
+      <li><strong>Notifications & Foreground Service:</strong> Used to display incoming message/call alerts and keep an active audio or video call running reliably when minimized or when your screen is locked.</li>
+      <li><strong>Biometrics / Device Lock (Optional):</strong> Used locally through Android's system prompt to protect your Hidden Vault; biometric data never leaves your device.</li>
+    </ul>
+
+    <h2>4. Diagnostics & Technical Identifiers</h2>
+    <ul>
+      <li><strong>Firebase Authentication:</strong> Assigns an anonymous technical user ID (UID) strictly to enforce room security rules so only the two paired devices can access their room.</li>
+      <li><strong>FCM Device Token:</strong> Stored in the paired room document solely to deliver push notifications to your device.</li>
+      <li><strong>Firebase Crashlytics:</strong> Collects anonymized crash logs and basic device/OS diagnostics (such as Android version and stack traces) so we can identify and fix app crashes. Crash logs do not contain chat messages or photos.</li>
+    </ul>
+
+    <h2 id="delete-data">5. Data Retention & How to Delete Your Data</h2>
+    <p>You stay in complete control of your data at all times:</p>
+    <ul>
+      <li><strong>Delete Individual Messages:</strong> Long-press any message in chat to delete it locally or for both paired devices.</li>
+      <li><strong>Unpair & Full Reset (In-App):</strong> Open the <strong>Us (Settings)</strong> tab inside RoomOfTwo and choose <strong>Unpair</strong>. This immediately wipes local app data, encryption keys, and deletes the paired room record and pending relay documents from Firebase Firestore.</li>
+      <li><strong>Email Deletion Request:</strong> If you no longer have access to your device, email us at <a href="mailto:seghalkrishna82@gmail.com">YOUR_SUPPORT_EMAIL@gmail.com</a> with your room code (if available), and we will remove any remaining relay metadata within 7 days.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      RoomOfTwo is not directed to children under the age of 13 (or the minimum digital consent
+      age in your country). We do not knowingly collect personal information from children.
+    </p>
+
+    <h2>7. Changes to This Policy & Contact</h2>
+    <p>
+      We may update this Privacy Policy as RoomOfTwo evolves. Any updates will be published on
+      this page with a revised effective date. For privacy questions or data deletion requests,
+      contact us at <a href="mailto:seghalkrishna82@gmail.com">YOUR_SUPPORT_EMAIL@gmail.com</a>.
+    </p>
+
+    <footer>
+      © 2026 RoomOfTwo · Built by Krishna Kumar
+    </footer>
+  </main>
+</body>
+</html>
